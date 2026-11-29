@@ -1,10 +1,19 @@
+# Dependencies
 /node_modules
+
+# Angular & Build Cache
+/.angular
 /www
 /dist
+
+# Ionic
 .ionic
 .ionide
+
+# OS & IDE
 .DS_Store
 Thumbs.db
 .idea
 .vscode
 *.log
+
