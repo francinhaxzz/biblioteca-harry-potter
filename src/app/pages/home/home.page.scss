@@ -1,0 +1,29 @@
+.detalhes-card {
+  border: 2px solid var(--ion-color-secondary);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.capa-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #1a1a1a;
+  padding: 1.25rem;
+
+  ion-img {
+    max-height: 260px;
+    width: auto;
+    border-radius: 8px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+    object-fit: contain;
+  }
+}
+
+.item-selecionado {
+  --background: rgba(211, 166, 37, 0.15);
+  --border-color: var(--ion-color-secondary);
+  font-weight: 600;
+}

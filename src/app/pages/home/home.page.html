@@ -1,0 +1,62 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Harry Potter Books</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Botão com o texto exato exigido na especificação -->
+  <div class="text-center ion-margin-top ion-margin-bottom">
+    <ion-button expand="block" shape="round" color="secondary" (click)="buscarLivros()" [disabled]="carregando">
+      <ion-icon slot="start" name="book-outline"></ion-icon>
+      Buscar Livros
+    </ion-button>
+  </div>
+
+  <!-- Indicador de carregamento -->
+  <div *ngIf="carregando" class="text-center ion-padding">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Buscando livros da PotterAPI...</p>
+  </div>
+
+  <!-- Tratamento de erros -->
+  <ion-card *ngIf="mensagemErro && !carregando" color="danger">
+    <ion-card-content class="text-center">
+      <ion-icon name="alert-circle-outline" size="large"></ion-icon>
+      <p>{{ mensagemErro }}</p>
+      <ion-button fill="outline" color="light" size="small" (click)="buscarLivros()">
+        Tentar Novamente
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Card de detalhes do livro selecionado (visível apenas quando há livro selecionado) -->
+  <ion-card *ngIf="livroSelecionado && !carregando" class="detalhes-card">
+    <div class="capa-container">
+      <ion-img [src]="livroSelecionado.cover" [alt]="'Capa do livro ' + livroSelecionado.title"></ion-img>
+    </div>
+    <ion-card-header class="text-center">
+      <ion-card-subtitle>Ano de Publicação: {{ livroSelecionado.ano }}</ion-card-subtitle>
+      <ion-card-title>{{ livroSelecionado.title }}</ion-card-title>
+    </ion-card-header>
+  </ion-card>
+
+  <!-- Listagem dinâmica de livros (exibe somente título e ano) -->
+  <ion-list *ngIf="livros.length > 0 && !carregando" inset="true">
+    <ion-list-header>
+      <ion-label>Livros Disponíveis (Toque para ver detalhes)</ion-label>
+    </ion-list-header>
+
+    <ion-item 
+      *ngFor="let livro of livros" 
+      button 
+      detail="true"
+      (click)="selecionarLivro(livro)"
+      [class.item-selecionado]="livroSelecionado?.id === livro.id">
+      <ion-label>
+        <h2>{{ livro.title }}</h2>
+        <p>Ano: {{ livro.ano }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
