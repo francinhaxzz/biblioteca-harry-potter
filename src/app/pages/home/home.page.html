@@ -33,11 +33,17 @@
   <!-- Card de detalhes do livro selecionado (visível apenas quando há livro selecionado) -->
   <ion-card *ngIf="livroSelecionado && !carregando" class="detalhes-card">
     <div class="capa-container">
-      <ion-img [src]="livroSelecionado.cover" [alt]="'Capa do livro ' + livroSelecionado.title"></ion-img>
+      <img 
+        [src]="livroSelecionado.cover" 
+        [alt]="'Capa do livro ' + livroSelecionado.title" 
+        class="capa-img"
+      />
     </div>
     <ion-card-header class="text-center">
-      <ion-card-subtitle>Ano de Publicação: {{ livroSelecionado.ano }}</ion-card-subtitle>
-      <ion-card-title>{{ livroSelecionado.title }}</ion-card-title>
+      <ion-badge color="secondary" class="ano-badge">
+        Ano de Publicação: {{ livroSelecionado.ano }}
+      </ion-badge>
+      <ion-card-title class="livro-titulo">{{ livroSelecionado.title }}</ion-card-title>
     </ion-card-header>
   </ion-card>
 
